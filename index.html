@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rescience | Student Finance</title>
+  <style>
+    :root {
+      --green: #607d68;
+      --dark: #344b3b;
+      --light: #eaf0e8;
+      --cream: #f8f8f2;
+      --white: #ffffff;
+      --text: #28352c;
+      --muted: #788078;
+      --border: #e5e9e2;
+      --red: #c56c62;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: var(--dark);
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--green); }
+
+    nav { display: flex; gap: 25px; }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active { color: var(--green); }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 22px;
+    }
+
+    .welcome { margin-bottom: 28px; }
+
+    .welcome h1 {
+      font-size: 29px;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .welcome p { color: var(--muted); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 23px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-label { color: var(--muted); font-size: 13px; }
+
+    .stat-value {
+      font-size: 27px;
+      font-weight: bold;
+      margin: 12px 0 5px;
+      color: var(--dark);
+    }
+
+    .stat-note { color: var(--muted); font-size: 12px; }
+
+    .progress {
+      height: 9px;
+      background: var(--light);
+      border-radius: 10px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width .3s;
+    }
+
+    .section-title {
+      font-size: 20px;
+      color: var(--dark);
+      margin-bottom: 17px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 7px;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #cbdaca;
+      border-color: var(--green);
+    }
+
+    button {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    button:hover { background: var(--dark); }
+
+    .expense-list { margin-top: 15px; }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .expense-item:last-child { border-bottom: none; }
+
+    .expense-category { color: var(--muted); font-size: 12px; }
+
+    .delete-btn {
+      background: transparent;
+      color: var(--red);
+      padding: 5px 9px;
+      margin-left: 8px;
+    }
+
+    .delete-btn:hover { background: #f9eeec; color: var(--red); }
+
+    .category-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin: 17px 0 8px;
+    }
+
+    .category-bar {
+      height: 7px;
+      border-radius: 10px;
+      background: var(--light);
+      overflow: hidden;
+    }
+
+    .category-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 10px;
+    }
+
+    .quiz-card { margin-bottom: 25px; }
+
+    .question-count {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .question {
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 17px;
+    }
+
+    .answers { display: grid; gap: 10px; }
+
+    .answer {
+      text-align: left;
+      background: var(--cream);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .answer:hover { background: var(--light); color: var(--dark); }
+
+    .answer:disabled { opacity: .8; cursor: default; }
+
+    .feedback { margin-top: 15px; font-size: 14px; }
+
+    .hidden { display: none; }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 15px;
+      font-size: 12px;
+    }
+
+    @media(max-width: 700px) {
+      header { padding: 16px 5%; flex-wrap: wrap; gap: 15px; }
+      nav { gap: 15px; }
+      nav a { font-size: 12px; }
+      .stats { grid-template-columns: 1fr; }
+      .content-grid { grid-template-columns: 1fr; }
+      .welcome h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">re<span>science</span>.</div>
+  <nav>
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#budget">My Budget</a>
+    <a href="#learn">Learn</a>
+  </nav>
+</header>
+
+<main>
+  <section id="dashboard">
+    <div class="welcome">
+      <h1>Welcome to Rescience 🌿</h1>
+      <p>A little more knowledge. A little more financial confidence.</p>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <div class="stat-label">Monthly budget</div>
+        <div class="stat-value" id="budgetDisplay">$1,000</div>
+        <div class="stat-note">Your planned monthly allowance</div>
+      </div>
+
+      <div class="card">
+        <div class="stat-label">Total spent</div>
+        <div class="stat-value" id="spentDisplay">$0</div>
+        <div class="stat-note">Your recorded expenses</div>
+      </div>
+
+      <div class="card">
+        <div class="stat-label">Money remaining</div>
+        <div class="stat-value" id="remainingDisplay">$1,000</div>
+        <div class="stat-note">Available for the rest of the month</div>
+        <div class="progress">
+          <div class="progress-fill" id="budgetProgress"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="budget">
+    <h2 class="section-title">Your monthly budget</h2>
+
+    <div class="content-grid">
+      <div class="card">
+        <h3 style="margin-bottom:18px">Set your budget</h3>
+        <label for="budgetInput">Monthly allowance / income ($)</label>
+        <input type="number" id="budgetInput" min="0" placeholder="Enter your budget">
+        <button onclick="saveBudget()">Update budget</button>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:22px 0">
+
+        <h3 style="margin-bottom:18px">Add an expense</h3>
+
+        <label for="expenseName">Expense name</label>
+        <input type="text" id="expenseName" placeholder="e.g. Groceries">
+
+        <label for="expenseAmount">Amount ($)</label>
+        <input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="e.g. 45">
+
+        <label for="expenseCategory">Category</label>
+        <select id="expenseCategory">
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Education</option>
+          <option>Shopping</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+
+        <button onclick="addExpense()">+ Add expense</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:8px">Spending overview</h3>
+        <p class="stat-note">See where your money goes.</p>
+        <div id="categoryOverview"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px">Recent expenses</h3>
+      <div id="expenseList" class="expense-list">
+        <p class="empty">No expenses added yet. Start tracking your spending!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn" style="margin-top:35px">
+    <h2 class="section-title">Learn something new</h2>
+
+    <div class="content-grid">
+      <div class="card">
+        <div style="font-size:25px;margin-bottom:12px">💡</div>
+        <h3 style="margin-bottom:10px">The 50/30/20 rule</h3>
+        <p class="stat-note" style="line-height:1.8">
+          A simple budgeting guideline:
+          <br><br>
+          <b>50%</b> – Needs, such as rent and groceries.
+          <br>
+          <b>30%</b> – Wants, such as entertainment.
+          <br>
+          <b>20%</b> – Savings and financial goals.
+          <br><br>
+          You can adjust these percentages based on your circumstances.
+        </p>
+      </div>
+
+      <div class="card">
+        <div style="font-size:25px;margin-bottom:12px">📚</div>
+        <h3 style="margin-bottom:10px">Why financial literacy matters</h3>
+        <p class="stat-note" style="line-height:1.8">
+          Financial literacy helps students make informed decisions about money.
+          Understanding budgeting, saving, credit and spending can help you
+          build healthy financial habits early in life.
+        </p>
+      </div>
+    </div>
+
+    <div class="card quiz-card">
+      <h3 style="margin-bottom:18px">Quick knowledge check</h3>
+      <div id="quizArea">
+        <div class="question-count" id="questionCount">Question 1 of 5</div>
+        <div class="question" id="questionText"></div>
+        <div class="answers" id="answerOptions"></div>
+        <div class="feedback" id="feedback"></div>
+        <button id="nextButton" class="hidden" onclick="nextQuestion()" style="margin-top:15px">
+          Next question →
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Rescience · Student Financial Literacy Project · 2026
+</footer>
+
+<script>
+  let budget = Number(localStorage.getItem("rescienceBudget")) || 1000;
+  let expenses = JSON.parse(localStorage.getItem("rescienceExpenses") || "[]");
+
+  const questions = [
+    {
+      q: "What is a budget?",
+      a: ["A plan for managing money", "A type of bank account", "A shopping list"],
+      correct: 0,
+      explanation: "A budget helps you plan income and expenses."
+    },
+    {
+      q: "Which is an example of a need?",
+      a: ["Video games", "Groceries", "Concert tickets"],
+      correct: 1,
+      explanation: "Groceries are a basic necessity."
+    },
+    {
+      q: "What does saving mean?",
+      a: ["Spending all your income", "Borrowing money", "Setting money aside for later"],
+      correct: 2,
+      explanation: "Saving means keeping some money for future needs or goals."
+    },
+    {
+      q: "What is a credit score?",
+      a: ["A measure of creditworthiness", "Your bank balance", "Your monthly salary"],
+      correct: 0,
+      explanation: "A credit score helps lenders assess how you manage borrowed money."
+    },
+    {
+      q: "What is compound interest?",
+      a: ["A bank fee", "Interest earned on principal and accumulated interest", "A monthly budget"],
+      correct: 1,
+      explanation: "Compound interest allows savings to grow on both the original amount and previous interest."
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+  let answered = false;
+
+  function money(value) {
+    return "$" + value.toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function saveData() {
+    localStorage.setItem("rescienceBudget", budget);
+    localStorage.setItem("rescienceExpenses", JSON.stringify(expenses));
+  }
+
+  function saveBudget() {
+    const value = Number(document.getElementById("budgetInput").value);
+
+    if (!Number.isFinite(value) || value < 0) {
+      alert("Please enter a valid budget.");
+      return;
+    }
+
+    budget = value;
+    saveData();
+    updateDashboard();
+    document.getElementById("budgetInput").value = "";
+  }
+
+  function addExpense() {
+    const name = document.getElementById("expenseName").value.trim();
+    const amount = Number(document.getElementById("expenseAmount").value);
+    const category = document.getElementById("expenseCategory").value;
+
+    if (!name || !Number.isFinite(amount) || amount <= 0) {
+      alert("Please enter an expense name and a valid amount.");
+      return;
+    }
+
+    expenses.unshift({
+      id: Date.now(),
+      name,
+      amount,
+      category
+    });
+
+    saveData();
+    updateDashboard();
+
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+  }
+
+  function deleteExpense(id) {
+    expenses = expenses.filter(item => item.id !== id);
+    saveData();
+    updateDashboard();
+  }
+
+  function updateDashboard() {
+    const total = expenses.reduce((sum, item) => sum + item.amount, 0);
+    const remaining = budget - total;
+    const percent = budget > 0 ? (total / budget) * 100 : 0;
+
+    document.getElementById("budgetDisplay").textContent = money(budget);
+    document.getElementById("spentDisplay").textContent = money(total);
+
+    const remainingElement = document.getElementById("remainingDisplay");
+    remainingElement.textContent = money(remaining);
+    remainingElement.style.color = remaining < 0 ? "var(--red)" : "var(--dark)";
+
+    document.getElementById("budgetProgress").style.width =
+      Math.min(percent, 100) + "%";
+
+    document.getElementById("budgetProgress").style.background =
+      percent > 100 ? "var(--red)" : "var(--green)";
+
+    const list = document.getElementById("expenseList");
+
+    if (expenses.length === 0) {
+      list.innerHTML = '<p class="empty">No expenses added yet. Start tracking your spending!</p>';
+    } else {
+      list.innerHTML = expenses.map(item => `
+        <div class="expense-item">
+          <div>
+            <strong>${escapeHTML(item.name)}</strong>
+            <div class="expense-category">${escapeHTML(item.category)}</div>
+          </div>
+          <div>
+            <strong>${money(item.amount)}</strong>
+            <button class="delete-btn" onclick="deleteExpense(${item.id})" aria-label="Delete ${escapeHTML(item.name)}">×</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    updateCategories();
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  function updateCategories() {
+    const categories = ["Food", "Transport", "Education", "Shopping", "Entertainment", "Other"];
+    const overview = document.getElementById("categoryOverview");
+
+    const total = expenses.reduce((sum, item) => sum + item.amount, 0);
+
+    overview.innerHTML = categories.map(category => {
+      const amount = expenses
+        .filter(item => item.category === category)
+        .reduce((sum, item) => sum + item.amount, 0);
+
+      const percentage = total > 0 ? (amount / total) * 100 : 0;
+
+      return `
+        <div class="category-row">
+          <span>${category}</span>
+          <strong>${money(amount)}</strong>
+        </div>
+        <div class="category-bar">
+          <div class="category-fill" style="width:${percentage}%"></div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function showQuestion() {
+    answered = false;
+    const question = questions[currentQuestion];
+
+    document.getElementById("questionCount").textContent =
+      `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("questionText").textContent = question.q;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextButton").classList.add("hidden");
+
+    document.getElementById("answerOptions").innerHTML =
+      question.a.map((answer, index) => `
+        <button class="answer" onclick="checkAnswer(${index})">
+          ${escapeHTML(answer)}
+        </button>
+      `).join("");
+  }
+
+  function checkAnswer(index) {
+    if (answered) return;
+    answered = true;
+
+    const question = questions[currentQuestion];
+    const correct = index === question.correct;
+
+    if (correct) score++;
+
+    document.querySelectorAll(".answer").forEach((button, i) => {
+      button.disabled = true;
+
+      if (i === question.correct) {
+        button.style.borderColor = "var(--green)";
+        button.style.background = "var(--light)";
+      }
+    });
+
+    document.getElementById("feedback").textContent =
+      (correct ? "Correct! " : "Not quite. ") + question.explanation;
+
+    document.getElementById("nextButton").classList.remove("hidden");
+    document.getElementById("nextButton").textContent =
+      currentQuestion === questions.length - 1 ? "See results" : "Next question →";
+  }
+
+  function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    document.getElementById("quizArea").innerHTML = `
+      <h3 style="font-size:24px;color:var(--dark);margin-bottom:12px">
+        Quiz completed!
+      </h3>
+      <p style="margin-bottom:15px">
+        You scored <strong>${score} out of ${questions.length}</strong>.
+      </p>
+      <p class="stat-note" style="margin-bottom:20px">
+        ${score === 5 ? "Excellent work! You know your financial basics." :
+          score >= 3 ? "Good effort! Keep building your financial knowledge." :
+          "Keep learning. Every step counts!"}
+      </p>
+      <button onclick="restartQuiz()">Try again</button>
+    `;
+  }
+
+  function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("quizArea").innerHTML = `
+      <div class="question-count" id="questionCount"></div>
+      <div class="question" id="questionText"></div>
+      <div class="answers" id="answerOptions"></div>
+      <div class="feedback" id="feedback"></div>
+      <button id="nextButton" class="hidden" onclick="nextQuestion()" style="margin-top:15px">
+        Next question →
+      </button>
+    `;
+
+    showQuestion();
+  }
+
+  document.getElementById("budgetInput").value = budget;
+  updateDashboard();
+  showQuestion();
+</script>
+
+</body>
+</html>
